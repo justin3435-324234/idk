@@ -1,0 +1,109 @@
+@model RetroGamesStore.Models.Transaction
+
+@{
+    ViewData["Title"] = "Transaction Details";
+}
+
+<div class="container mt-5">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="retro-title">📄 Transaction Details</h1>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="@Url.Action("TransactionHistory", "Checkout")" class="btn btn-primary btn-lg">
+                ← Back to History
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Transaction Information</h5>
+                    <hr />
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <p><strong>Transaction ID:</strong></p>
+                            <p style="color: #1dd1a1;">@Model.TransactionId</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Date & Time:</strong></p>
+                            <p>@Model.Date.ToString("f")</p>
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <h5 class="card-title mt-4">Customer Information</h5>
+                    <hr />
+
+                    <p><strong>Customer Name:</strong> @Model.CustomerName</p>
+                    @if (!string.IsNullOrEmpty(Model.CustomerEmail))
+                    {
+                        <p><strong>Customer Email:</strong> @Model.CustomerEmail</p>
+                    }
+                    else
+                    {
+                        <p><strong>Customer Email:</strong> <span class="text-muted">Not provided</span></p>
+                    }
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Purchased Items</h5>
+                    <hr />
+
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Product Name</th>
+                                    <th>Unit Price</th>
+                                    <th>Quantity</th>
+                                    <th>Line Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.PurchasedItems)
+                                {
+                                    <tr>
+                                        <td>@item.ProductName</td>
+                                        <td>${@item.UnitPrice.ToString("F2")}</td>
+                                        <td>@item.Quantity</td>
+                                        <td>${@item.LineTotal.ToString("F2")}</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Transaction Summary</h5>
+                    <hr />
+
+                    <p><strong>Number of Items:</strong> @Model.PurchasedItems.Count</p>
+                    <p><strong>Total Quantity:</strong> @Model.PurchasedItems.Sum(x => x.Quantity)</p>
+
+                    <hr />
+
+                    <div class="d-flex justify-content-between">
+                        <strong>Grand Total:</strong>
+                        <strong style="color: #1dd1a1; font-size: 1.3rem;">$@Model.TotalAmount.ToString("F2")</strong>
+                    </div>
+                </div>
+            </div>
+
+            <a href="@Url.Action("Index", "Product")" class="btn btn-success w-100 mt-3">
+                🎮 Continue Shopping
+            </a>
+        </div>
+    </div>
+</div>

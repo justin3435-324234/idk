@@ -1,0 +1,82 @@
+@model RetroGamesStore.Models.Transaction
+
+@{
+    ViewData["Title"] = "Payment Confirmation";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card confirmation-card">
+                <div class="card-body text-center">
+                    <h1 style="font-size: 3rem; color: #1dd1a1; margin-bottom: 20px;">✓ Payment Successful!</h1>
+                    <p class="card-text mb-4" style="font-size: 1.2rem;">Thank you for your purchase, <strong>@Model.CustomerName</strong>!</p>
+
+                    <div class="transaction-info mb-4">
+                        <p><strong>Transaction ID:</strong> @Model.TransactionId</p>
+                        <p><strong>Date & Time:</strong> @Model.Date.ToString("g")</p>
+                        <p><strong>Total Amount:</strong> <span style="color: #1dd1a1; font-size: 1.5rem;">$@Model.TotalAmount.ToString("F2")</span></p>
+                    </div>
+
+                    <hr />
+
+                    <h5 class="mb-3">Purchased Items:</h5>
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Quantity</th>
+                                    <th>Price</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.PurchasedItems)
+                                {
+                                    <tr>
+                                        <td>@item.ProductName</td>
+                                        <td>@item.Quantity</td>
+                                        <td>${@item.UnitPrice.ToString("F2")}</td>
+                                        <td>${@item.LineTotal.ToString("F2")}</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <hr />
+
+                    @if (!string.IsNullOrEmpty(Model.CustomerEmail))
+                    {
+                        <p class="text-muted">A receipt has been sent to: <strong>@Model.CustomerEmail</strong></p>
+                    }
+
+                    <div class="mt-4">
+                        <a href="@Url.Action("Index", "Product")" class="btn btn-success btn-lg me-2">
+                            Continue Shopping
+                        </a>
+                        <a href="@Url.Action("TransactionHistory", "Checkout")" class="btn btn-primary btn-lg">
+                            View Transaction History
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .confirmation-card {
+        background: linear-gradient(135deg, #2d2d44 0%, #1e1e2e 100%);
+        border: 3px solid #1dd1a1;
+        box-shadow: 0 0 30px rgba(29, 209, 161, 0.3);
+    }
+
+    .transaction-info {
+        background: rgba(0, 0, 0, 0.3);
+        padding: 20px;
+        border-radius: 8px;
+        border-left: 4px solid #1dd1a1;
+    }
+</style>
